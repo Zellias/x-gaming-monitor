@@ -188,12 +188,128 @@ def hotness_score(t: TweetItem) -> float:
     return (t.views / age) + ((t.algo_weighted_score / age) * 12.0)
 
 
+TWITTER_EPOCH_MS = 1288834974657
+
+
+def _snowflake_to_dt(tweet_id: str) -> datetime:
+    """Decode exact UTC creation datetime from an X/Twitter Snowflake ID."""
+    try:
+        ms = (int(tweet_id) >> 22) + TWITTER_EPOCH_MS
+        return datetime.fromtimestamp(ms / 1000.0, tz=timezone.utc)
+    except Exception:
+        return datetime.now(timezone.utc)
+
+
+def _parse_metric_str(val: str) -> int:
+    s = val.strip().upper().replace(",", "")
+    m = re.match(r"^([\d.]+)\s*([KMB]?)$", s)
+    if not m:
+        return 0
+    num = float(m.group(1))
+    mult = {"": 1, "K": 1_000, "M": 1_000_000, "B": 1_000_000_000}[m.group(2)]
+    return int(num * mult)
+
+
+async def _extract_tweets_from_dom(page: Any, handle: str) -> list[TweetItem]:
+    """Universal DOM fallback extractor using Snowflake IDs & aria-label metrics."""
+    raw_items = await page.evaluate(
+        """() => {
+        const followersEl = document.querySelector('a[href$="/verified_followers"], a[href$="/followers"]');
+        const followersTxt = followersEl ? followersEl.innerText : '';
+        const arts = Array.from(document.querySelectorAll('article'));
+        return arts.map(art => {
+            const link = Array.from(art.querySelectorAll('a[href*="/status/"]'))
+                .find(a => /\\/[A-Za-z0-9_]+\\/status\\/\\d+$/.test(a.getAttribute('href') || ''));
+            if (!link) return null;
+            const href = link.getAttribute('href') || '';
+            const grp = art.querySelector('[role="group"]');
+            const aria = grp ? (grp.getAttribute('aria-label') || '') : '';
+            const viewsLink = art.querySelector('a[href$="/analytics"]');
+            const viewsTxt = viewsLink ? viewsLink.innerText : '';
+            const hasVideo = !!art.querySelector('video, [data-testid="videoPlayer"]');
+            const hasPhoto = !!art.querySelector('img[src*="pbs.twimg.com/media"]');
+            const rawText = (art.innerText || '').trim();
+            return { href, aria, viewsTxt, hasVideo, hasPhoto, rawText, followersTxt };
+        }).filter(Boolean);
+    }"""
+    )
+
+    items: list[TweetItem] = []
+    for r in raw_items or []:
+        m_href = re.match(r"^/([A-Za-z0-9_]+)/status/(\d+)$", r.get("href") or "")
+        if not m_href:
+            continue
+        author, tweet_id = m_href.group(1), m_href.group(2)
+        if author.lower() != handle.lower():
+            continue
+
+        aria = str(r.get("aria") or "")
+
+        def _aria_num(word: str) -> int:
+            mm = re.search(rf"([\d,]+)\s+{word}", aria, flags=re.I)
+            return int(mm.group(1).replace(",", "")) if mm else 0
+
+        replies = _aria_num("repl")
+        retweets = _aria_num("repost") or _aria_num("retweet")
+        likes = _aria_num("like")
+        bookmarks = _aria_num("bookmark")
+        views = _aria_num("view")
+        if views == 0 and r.get("viewsTxt"):
+            views = _parse_metric_str(str(r["viewsTxt"]).split()[0])
+        if views == 0 and (likes > 0 or replies > 0):
+            # Estimate conservative views when X omits view count in aria-label
+            views = max(likes * 45, replies * 300, 1000)
+
+        fol_txt = str(r.get("followersTxt") or "").split()[0] if r.get("followersTxt") else ""
+        followers = _parse_metric_str(fol_txt)
+
+        # Clean up article innerText (skip author/handle header lines & trailing counters)
+        lines = [ln.strip() for ln in str(r.get("rawText") or "").splitlines() if ln.strip()]
+        body_lines = [
+            ln for ln in lines
+            if ln.lower() != f"@{author.lower()}"
+            and ln not in ("Pinned", "·", "ALT")
+            and not re.match(r"^[\d.,]+[KMB]?$", ln)
+        ]
+        # Drop display name if it's the first line
+        if len(body_lines) > 2:
+            body_lines = body_lines[1:]
+        text = " ".join(body_lines)[:400].strip()
+        if not text:
+            continue
+
+        media_type = "video" if r.get("hasVideo") else ("photo" if r.get("hasPhoto") else "text")
+        items.append(
+            TweetItem(
+                tweet_id=tweet_id,
+                url=f"https://x.com/{author}/status/{tweet_id}",
+                text=text,
+                created_at=_snowflake_to_dt(tweet_id),
+                author_handle=author,
+                author_name=author,
+                followers=followers,
+                following=0,
+                total_posts=0,
+                is_verified=True,
+                views=views,
+                likes=likes,
+                replies=replies,
+                retweets=retweets,
+                quotes=0,
+                bookmarks=bookmarks,
+                media_type=media_type,
+                source_query=f"dom:@{author}",
+            )
+        )
+    return items
+
+
 async def fetch_recent_news_posts(
     cfg: Config,
     accounts: list[str],
     window_hours: float,
 ) -> list[TweetItem]:
-    """Fetch recent original posts from gaming news accounts within the last N hours."""
+    """Fetch recent original posts from gaming news accounts via GraphQL + universal DOM fallback."""
     cookies, source = get_best_cookies(cfg.cookies_path)
     logger.info("Fetching %d news accounts using cookies from %s", len(accounts), source)
     bucket: dict[str, TweetItem] = {}
@@ -249,9 +365,15 @@ async def fetch_recent_news_posts(
                         wait_until="domcontentloaded",
                         timeout=25000,
                     )
-                    await asyncio.sleep(4.0)
+                    await asyncio.sleep(4.2)
+                    for item in await _extract_tweets_from_dom(page, handle):
+                        if item.tweet_id not in bucket or item.views > bucket[item.tweet_id].views:
+                            bucket[item.tweet_id] = item
                     await page.evaluate("window.scrollBy(0, window.innerHeight * 1.5)")
                     await asyncio.sleep(1.8)
+                    for item in await _extract_tweets_from_dom(page, handle):
+                        if item.tweet_id not in bucket or item.views > bucket[item.tweet_id].views:
+                            bucket[item.tweet_id] = item
                 except Exception as exc:
                     logger.warning("Failed scanning @%s: %s", handle, exc)
 
