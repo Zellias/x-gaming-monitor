@@ -1,0 +1,74 @@
+name: CI/CD — Test & Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ci:
+    name: CI — Syntax & Unit Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Sync Python dependencies
+        run: uv sync --frozen
+
+      - name: Compile all Python modules
+        run: uv run python -m py_compile *.py
+
+      - name: Run core viral detector & MarkdownV2 escaping tests
+        run: |
+          uv run python -c '
+          from datetime import datetime, timezone
+          from config import Config
+          from viral_detector import TweetItem, evaluate_tweet
+          from hot_news_advisor import _md2, is_deal_spam
+
+          t = TweetItem(
+              "1", "https://x.com/test/status/1", "Breaking GTA 6 benchmark on RTX 3060",
+              datetime.now(timezone.utc), "test", "Test", 785, 50, 100, False,
+              48131, 996, 17, 45, 10, 686, "video"
+          )
+          alert = evaluate_tweet(t, Config())
+          assert alert is not None and alert.tier == "SMALL_BREAKOUT"
+          assert t.is_cold_start_window is True
+          assert is_deal_spam(t) is False
+          assert "\\." in _md2("xai-org/x-algorithm v2.0")
+          print("CI_TESTS_PASSED")
+          '
+
+  deploy:
+    name: CD — Deploy to VPS & Restart Service
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "${VPS_USER}@${VPS_HOST}" '
+            set -e
+            export PATH="$HOME/.local/bin:$PATH"
+            cd /opt/x-gaming-monitor
+            git fetch origin main
+            git reset --hard origin/main
+            uv sync --frozen
+            systemctl daemon-reload
+            systemctl restart x-gaming-advisor
+            sleep 3
+            systemctl is-active --quiet x-gaming-advisor
+            echo "DEPLOY_SUCCESS: x-gaming-advisor is active"
+          '
