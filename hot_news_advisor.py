@@ -42,7 +42,7 @@ load_dotenv(BASE_DIR / ".env")
 console = Console()
 logger = logging.getLogger("hot_news_advisor")
 
-# Filter out retail deal/affiliate spam so only truly HOT gaming topics get analyzed
+# Filter out retail deal/affiliate/promo spam so only truly VIRAL gaming topics get analyzed
 DEAL_SPAM_KEYWORDS = (
     "amzn.to",
     "ebay.to",
@@ -55,6 +55,8 @@ DEAL_SPAM_KEYWORDS = (
     "back in stock",
     "save $",
     "deal:",
+    "giveaway",
+    "use code",
 )
 
 
@@ -75,44 +77,59 @@ TIER1_PRIMARY_BREAKERS = {
 
 
 def is_genuinely_hot(t: TweetItem) -> bool:
-    """Reject lukewarm/routine posts before wasting GPT tokens or cluttering Telegram."""
+    """Detect genuinely VIRAL or fast-breaking gaming posts within the 12-hour window."""
     if is_deal_spam(t):
         return False
-    # Ultra-fresh scoop (<25m) from a Tier-1 primary breaker always passes
-    if t.author_handle.lower() in TIER1_PRIMARY_BREAKERS and t.age_hours <= 0.45:
+    # Fresh scoop (<90m) from a Tier-1 primary source breaker
+    if t.author_handle.lower() in TIER1_PRIMARY_BREAKERS and t.age_hours <= 1.5 and (
+        t.likes >= 30 or t.views >= 10_000
+    ):
         return True
-    # Otherwise require real breakout velocity or active engagement
+    # Fast early breakout (<1h)
+    if t.age_hours <= 1.0 and (t.likes >= 80 or t.replies >= 15 or t.views_per_hour >= 10_000):
+        return True
+    # Proven viral traction in the 12h window
     return (
-        t.views_per_hour >= 8000
-        or t.likes >= 100
-        or t.replies >= 15
-        or t.bookmarks >= 20
+        t.views >= 50_000
+        or t.views_per_hour >= 10_000
+        or t.likes >= 300
+        or t.replies >= 35
+        or t.bookmarks >= 60
     )
 
-# Primary-source breakers + fastest gaming news channels
+
+# 20 curated viral gaming news, primary-source scoops, data & tech channels
 DEFAULT_NEWS_ACCOUNTS = [
-    "Wario64",
+    # High-velocity viral gaming & culture
     "Dexerto",
     "IGN",
+    "SynthPotato",
+    "Pirat_Nation",
+    "CultureCrave",
+    "geoffkeighley",
+    # Primary-source journalists & leakers
     "jasonschreier",
     "_Tom_Henderson_",
     "billbil_kun",
+    "InsiderGamingIG",
+    "VGC_News",
+    "shinobi602",
+    "stephentotilo",
+    # Data, store backend & hardware tech
     "SteamDB",
     "MatPiscatella",
-    "stephentotilo",
-    "shinobi602",
     "PlaystationSize",
-    "VGC_News",
-    "gematsu",
     "digitalfoundry",
-    "SynthPotato",
-    "InsiderGamingIG",
+    "Motion_Viz",
+    "ParagonTweaks",
+    # Japanese gaming & niche news
+    "gematsu",
 ]
 
 ACTION_LABELS = {
-    "REPLY": "💬 FAST REPLY",
-    "QUOTE_POST": "🔁 QUOTE POST (7x Weight)",
-    "ORIGINAL_COVERAGE": "📝 ORIGINAL POST (Native + Show More)",
+    "REPLY": "💬 FAST REPLY (Hijack Top Comments)",
+    "QUOTE_POST": "🔁 QUOTE POST (7x Weight · For You)",
+    "ORIGINAL_COVERAGE": "📝 ORIGINAL COVERAGE (Native · Show More)",
 }
 
 _MD2_SPECIAL = re.compile(r"([_*\[\]()~`>#+\-=|{}.!\\])")
@@ -735,8 +752,8 @@ async def async_main() -> None:
     parser.add_argument(
         "--hours",
         type=float,
-        default=float(os.getenv("HOT_WINDOW_HOURS", "2.0")),
-        help="Time window in hours (default: 2.0)",
+        default=float(os.getenv("HOT_WINDOW_HOURS", "12.0")),
+        help="Time window in hours (default: 12.0)",
     )
     parser.add_argument(
         "--top",
