@@ -25,14 +25,15 @@ jobs:
       - name: Run core viral detector & MarkdownV2 escaping tests
         run: |
           uv run python -c '
-          from datetime import datetime, timezone
+          from datetime import datetime, timedelta, timezone
           from config import Config
           from viral_detector import TweetItem, evaluate_tweet
-          from hot_news_advisor import _md2, is_deal_spam
+          from hot_news_advisor import _md2, is_deal_spam, select_diverse_opportunities
 
+          now = datetime.now(timezone.utc)
           t = TweetItem(
               "1", "https://x.com/test/status/1", "Breaking GTA 6 benchmark on RTX 3060",
-              datetime.now(timezone.utc), "test", "Test", 785, 50, 100, False,
+              now, "test", "Test", 785, 50, 100, False,
               48131, 996, 17, 45, 10, 686, "video"
           )
           alert = evaluate_tweet(t, Config())
@@ -40,6 +41,18 @@ jobs:
           assert t.is_cold_start_window is True
           assert is_deal_spam(t) is False
           assert "\\." in _md2("xai-org/x-algorithm v2.0")
+
+          # Verify Author Diversity Cap (max 2 per author) & 2-bucket selection
+          sample = [
+              TweetItem(str(i), f"https://x.com/Pirat_Nation/status/{i}", "Hot post", now - timedelta(hours=3), "Pirat_Nation", "PN", 100000, 10, 100, True, 90000 - i*1000, 500, 40, 50, 10, 80, "photo")
+              for i in range(4)
+          ] + [
+              TweetItem("99", "https://x.com/IGN/status/99", "Fresh breaking news", now - timedelta(minutes=25), "IGN", "IGN", 10000000, 10, 100, True, 25000, 200, 30, 20, 5, 25, "photo")
+          ]
+          picked = select_diverse_opportunities(sample, top_n=5, max_per_author=2, reply_slots=2)
+          assert picked[0][0].author_handle == "IGN" and picked[0][1] == "FAST_REPLY"
+          pn_count = sum(1 for item, _ in picked if item.author_handle == "Pirat_Nation")
+          assert pn_count == 2
           print("CI_TESTS_PASSED")
           '
 

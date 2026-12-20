@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +16,18 @@ from config import BASE_DIR, Config
 logger = logging.getLogger("daily_todo")
 
 STATE_PATH = BASE_DIR / "daily_todo_state.json"
+
+try:
+    from zoneinfo import ZoneInfo
+
+    TEHRAN_TZ = ZoneInfo("Asia/Tehran")
+except Exception:
+    TEHRAN_TZ = timezone(timedelta(hours=3, minutes=30))
+
+
+def now_tehran() -> datetime:
+    return datetime.now(TEHRAN_TZ)
+
 
 DAILY_TASKS = [
     ("t1", "10–15 Fast Replies (<30m) on primary sources"),
@@ -64,12 +76,12 @@ def _build_todo_payload(date_str: str, done_keys: list[str]) -> tuple[str, dict[
 
 
 async def post_and_pin_daily_todo(cfg: Config, force: bool = False) -> bool:
-    """Post today's 5-button checklist to the Telegram group and pin it automatically."""
+    """Post today's 5-button checklist (Tehran date) to the Telegram group and auto-pin it."""
     if not cfg.telegram_bot_token or not cfg.telegram_chat_id:
         logger.warning("Telegram credentials missing; cannot post daily to-do.")
         return False
 
-    today = datetime.now().strftime("%Y-%m-%d")
+    today = now_tehran().strftime("%Y-%m-%d")
     state = _load_state()
     if not force and state.get("date") == today and state.get("message_id"):
         return False
