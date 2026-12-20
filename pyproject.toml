@@ -1,0 +1,22 @@
+[project]
+name = "x-gaming-monitor"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Hossein Rangani", email = "rangani774@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.29.0",
+    "playwright>=1.66.1",
+    "python-dotenv>=1.2.4",
+    "rich>=15.0.0",
+    "rookiepy>=0.5.6",
+]
+
+[project.scripts]
+x-gaming-monitor = "x_gaming_monitor:main"
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"

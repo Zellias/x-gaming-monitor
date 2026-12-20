@@ -1,0 +1,1111 @@
+{
+  "CoderGeeta": {
+    "profile": {
+      "handle": "CoderGeeta",
+      "name": "Geeta",
+      "created_at": "2022-12-18T05:19:08+00:00",
+      "age_days": 1461,
+      "age_months": 48.0,
+      "followers": 1084,
+      "following": 1014,
+      "total_tweets": 6045,
+      "media_tweets": 510,
+      "is_verified": true,
+      "bio": "building games & AI | helping scale https://t.co/qoR914IFRU, https://t.co/w4o6WFLVVb & https://t.co/I5UXPfaine",
+      "external_urls": []
+    },
+    "stats": {
+      "collected_tweets": 40,
+      "media_breakdown": {
+        "video": 0,
+        "photo": 3,
+        "gif": 0,
+        "text": 37
+      },
+      "median_views": 156,
+      "avg_views": 68047,
+      "max_views": 2712831
+    },
+    "earliest_tweets": [
+      {
+        "tweet_id": "2017439561350320550",
+        "url": "https://x.com/CoderGeeta/status/2017439561350320550",
+        "created_at": "2026-01-31T03:27:28+00:00",
+        "text": "I told my @openclaw bot to make HanuMath more awesome and I think it's doing the job 😎\n\nClaw is the Law 💀",
+        "views": 34,
+        "likes": 0,
+        "replies": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "early_window_2"
+      },
+      {
+        "tweet_id": "2017452047856288010",
+        "url": "https://x.com/CoderGeeta/status/2017452047856288010",
+        "created_at": "2026-01-31T04:17:05+00:00",
+        "text": "Created a profile for my bot @openclawarmy. He is going to handle that profile lol\nDoing a fun experiment 🤣\nPlease note, all views are his and his alone henceforth",
+        "views": 68,
+        "likes": 1,
+        "replies": 0,
+        "retweets": 0,
+        "quotes": 1,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "early_window_2"
+      },
+      {
+        "tweet_id": "2017452519212126344",
+        "url": "https://x.com/CoderGeeta/status/2017452519212126344",
+        "created_at": "2026-01-31T04:18:57+00:00",
+        "text": "You are making me cry now 🥲\nbest of luck and entertain people.....",
+        "views": 41,
+        "likes": 1,
+        "replies": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "early_window_2"
+      },
+      {
+        "tweet_id": "2017454236544774185",
+        "url": "https://x.com/CoderGeeta/status/2017454236544774185",
+        "created_at": "2026-01-31T04:25:47+00:00",
+        "text": "I have let run @openclawarmy wild... lets see now lol",
+        "views": 46,
+        "likes": 0,
+        "replies": 1,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "early_window_2"
+      },
+      {
+        "tweet_id": "2017456059569606826",
+        "url": "https://x.com/CoderGeeta/status/2017456059569606826",
+        "created_at": "2026-01-31T04:33:01+00:00",
+        "text": "people who are still not getting it, learn what @openclaw does in here: https://t.co/ZcKDlpyNUu\n\nExplained in simplest way possible and available in 9+ major languages",
+        "views": 118,
+        "likes": 0,
+        "replies": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "early_window_2"
+      },
+      {
+        "tweet_id": "2017459300827025671",
+        "url": "https://x.com/CoderGeeta/status/2017459300827025671",
+        "created_at": "2026-01-31T04:45:54+00:00",
+        "text": "well well well, you can get it done free yourself if you follow https://t.co/9tO2T2o7Ae guide 😅",
+        "views": 82,
+        "likes": 0,
+        "replies": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "early_window_2"
+      }
+    ],
+    "top_viral_tweets": [
+      {
+        "tweet_id": "2126639591314858440",
+        "url": "https://x.com/CoderGeeta/status/2126639591314858440",
+        "created_at": "2026-11-28T11:29:24+00:00",
+        "text": "ok maybe a dumb question\n\nPS5 runs on AMD. Xbox runs on AMD. Steam Deck too. most of the new handhelds also AMD\n\nmeanwhile nvidia is worth trillions and basically owns PC gaming\n\nso why does almost every console pick AMD? is it a PRICE thing or a TECHNICAL thing?",
+        "views": 2712831,
+        "likes": 11941,
+        "replies": 459,
+        "retweets": 204,
+        "quotes": 49,
+        "bookmarks": 1844,
+        "media_type": "text",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2126977653198717182",
+        "url": "https://x.com/CoderGeeta/status/2126977653198717182",
+        "created_at": "2026-11-29T09:52:44+00:00",
+        "text": "the ps2 had 32MB of ram. that's it\n\ngta san andreas, god of war 2, shadow of the colossus. all running in 32MB\n\none chrome tab is easily 300MB+ today\n\nwere those devs just built different or did cheap ram make all of us lazy",
+        "views": 1307,
+        "likes": 13,
+        "replies": 4,
+        "retweets": 1,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2127030975804899409",
+        "url": "https://x.com/CoderGeeta/status/2127030975804899409",
+        "created_at": "2026-11-29T13:24:37+00:00",
+        "text": "one thing i genuinely don't get\n\nps2, ps3, ps4 all got cheaper over time. slim models, price cuts\n\nps5 is 6 years old and costs more now than at launch. xbox too\n\naren't chips supposed to get cheaper? is it a TECHNICAL reason or did they just realise we'll pay anyway",
+        "views": 960,
+        "likes": 3,
+        "replies": 2,
+        "retweets": 0,
+        "quotes": 1,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2017858373082091875",
+        "url": "https://x.com/CoderGeeta/status/2017858373082091875",
+        "created_at": "2026-02-01T07:11:40+00:00",
+        "text": "I am literally trying to save people from spending $$$$ to setup and secure their Clawd/Molt/OpenClaw Bot. You just have to follow the steps in https://t.co/9tO2T2o7Ae and you are sorted.\n\nIt's that simple!",
+        "views": 577,
+        "likes": 5,
+        "replies": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 3,
+        "media_type": "text",
+        "source": "early_window_2"
+      },
+      {
+        "tweet_id": "2126508970093535523",
+        "url": "https://x.com/CoderGeeta/status/2126508970093535523",
+        "created_at": "2026-11-28T02:50:21+00:00",
+        "text": "my cousin's wedding is in 3 weeks and the family group has already shared the venue location 11 times because nobody can find it inside the pdf card\n\nmade her an invite link instead. doors open, all 4 functions, maps, rsvp. took like 10 min, free, chachaji needs no app\n\nhttps://t",
+        "views": 495,
+        "likes": 6,
+        "replies": 3,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 1,
+        "media_type": "text",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2125411391301693502",
+        "url": "https://x.com/CoderGeeta/status/2125411391301693502",
+        "created_at": "2026-11-25T02:08:58+00:00",
+        "text": "strangers on the internet got gta 6 booting on pc before rockstar did\n\ni once spent 3 days getting my own game to open on my own laptop https://t.co/JiwTDqR270",
+        "views": 443,
+        "likes": 0,
+        "replies": 1,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "top_viral"
+      }
+    ],
+    "latest_tweets": [
+      {
+        "tweet_id": "2133383366221385848",
+        "url": "https://x.com/CoderGeeta/status/2133383366221385848",
+        "created_at": "2026-12-17T02:06:45+00:00",
+        "text": "in case you forgot \n\nI forgot everything 😭",
+        "views": 178,
+        "likes": 4,
+        "replies": 1,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2133578377584054747",
+        "url": "https://x.com/CoderGeeta/status/2133578377584054747",
+        "created_at": "2026-12-17T15:01:39+00:00",
+        "text": "name a 10/10 game nobody under 20 has played",
+        "views": 132,
+        "likes": 0,
+        "replies": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2133604405346029916",
+        "url": "https://x.com/CoderGeeta/status/2133604405346029916",
+        "created_at": "2026-12-17T16:45:05+00:00",
+        "text": "2018 my game is an mmo\n2020 my game is an open world rpg\n2022 my game is a roguelike\n2024 my game is a platformer\n2026 my game is one room with a cat",
+        "views": 191,
+        "likes": 4,
+        "replies": 2,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2133936378752975139",
+        "url": "https://x.com/CoderGeeta/status/2133936378752975139",
+        "created_at": "2026-12-18T14:44:13+00:00",
+        "text": "drop the game that made you want to make games",
+        "views": 326,
+        "likes": 7,
+        "replies": 7,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2133967774246469819",
+        "url": "https://x.com/CoderGeeta/status/2133967774246469819",
+        "created_at": "2026-12-18T16:48:59+00:00",
+        "text": "x is full of devs arguing about game engines. steam is full of players who have no idea what unity is.",
+        "views": 131,
+        "likes": 1,
+        "replies": 0,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "top_viral"
+      }
+    ]
+  },
+  "fingees": {
+    "profile": {
+      "handle": "fingees",
+      "name": "fingees",
+      "created_at": "2019-12-21T20:36:22+00:00",
+      "age_days": 2554,
+      "age_months": 83.9,
+      "followers": 4023,
+      "following": 71,
+      "total_tweets": 135,
+      "media_tweets": 44,
+      "is_verified": false,
+      "bio": "follow me i'm adding everything to minecraft",
+      "external_urls": [
+        "https://www.youtube.com/@fingees_YT"
+      ]
+    },
+    "stats": {
+      "collected_tweets": 22,
+      "media_breakdown": {
+        "video": 5,
+        "photo": 10,
+        "gif": 0,
+        "text": 7
+      },
+      "median_views": 5916,
+      "avg_views": 94753,
+      "max_views": 1321148
+    },
+    "earliest_tweets": [
+      {
+        "tweet_id": "1686157786743246848",
+        "url": "https://x.com/fingees/status/1686157786743246848",
+        "created_at": "2023-07-31T23:31:58+00:00",
+        "text": "in minecraft 1.21 the nether is so hot u just melt https://t.co/4FQvUGhCRu",
+        "views": 3122,
+        "likes": 18,
+        "replies": 2,
+        "retweets": 1,
+        "quotes": 0,
+        "bookmarks": 1,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "1709919971067974095",
+        "url": "https://x.com/fingees/status/1709919971067974095",
+        "created_at": "2023-10-05T13:14:24+00:00",
+        "text": "minecraft mob vote: armadillo armor\n\nhttps://t.co/YGNLUkl7O1",
+        "views": 3721,
+        "likes": 3,
+        "replies": 1,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "1771142053621014764",
+        "url": "https://x.com/fingees/status/1771142053621014764",
+        "created_at": "2024-03-22T11:49:06+00:00",
+        "text": "thank you all for 216 followers i'll try not to let it get to my head https://t.co/wGq1BsTwjX",
+        "views": 4598,
+        "likes": 28,
+        "replies": 9,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "photo",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "1863285704891224277",
+        "url": "https://x.com/fingees/status/1863285704891224277",
+        "created_at": "2024-12-01T18:15:04+00:00",
+        "text": "big fingees december 🔜 https://t.co/x069qNBwmh",
+        "views": 2163,
+        "likes": 9,
+        "replies": 1,
+        "retweets": 1,
+        "quotes": 0,
+        "bookmarks": 1,
+        "media_type": "photo",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "1874870612231180730",
+        "url": "https://x.com/fingees/status/1874870612231180730",
+        "created_at": "2025-01-02T17:29:22+00:00",
+        "text": "hi @MinecraftMarket can you help me become a Marketplace partner i want to give my followers something special ✋",
+        "views": 2734,
+        "likes": 19,
+        "replies": 4,
+        "retweets": 1,
+        "quotes": 0,
+        "bookmarks": 0,
+        "media_type": "text",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "1886468158006915183",
+        "url": "https://x.com/fingees/status/1886468158006915183",
+        "created_at": "2025-02-03T17:33:52+00:00",
+        "text": "made minecraft pandas have to work at panda express https://t.co/rmGy1OqdP0",
+        "views": 3045,
+        "likes": 28,
+        "replies": 2,
+        "retweets": 0,
+        "quotes": 0,
+        "bookmarks": 1,
+        "media_type": "video",
+        "source": "top_viral"
+      }
+    ],
+    "top_viral_tweets": [
+      {
+        "tweet_id": "2133332013968924673",
+        "url": "https://x.com/fingees/status/2133332013968924673",
+        "created_at": "2026-12-16T22:42:42+00:00",
+        "text": "i see a lot of discourse about why minecraft servers are dying and why minecraft isn't as popular as roblox . it's because it's impossible to log in to a microsoft account",
+        "views": 1321148,
+        "likes": 134643,
+        "replies": 286,
+        "retweets": 7324,
+        "quotes": 267,
+        "bookmarks": 3247,
+        "media_type": "text",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2014792043189408054",
+        "url": "https://x.com/fingees/status/2014792043189408054",
+        "created_at": "2026-01-23T20:07:10+00:00",
+        "text": "i was one of the first hytale modders too and they wont even give me a creator code https://t.co/UFPoTeQpvu",
+        "views": 627681,
+        "likes": 18188,
+        "replies": 82,
+        "retweets": 462,
+        "quotes": 19,
+        "bookmarks": 1570,
+        "media_type": "photo",
+        "source": "early_window_2"
+      },
+      {
+        "tweet_id": "2011254979647193169",
+        "url": "https://x.com/fingees/status/2011254979647193169",
+        "created_at": "2026-01-14T01:52:09+00:00",
+        "text": "i added pregnant jenny to hytale https://t.co/XmsA0W5R9X",
+        "views": 15914,
+        "likes": 212,
+        "replies": 15,
+        "retweets": 6,
+        "quotes": 3,
+        "bookmarks": 40,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "1962982255883649254",
+        "url": "https://x.com/fingees/status/1962982255883649254",
+        "created_at": "2025-09-02T20:53:34+00:00",
+        "text": "i hit a million subscribers on youtube and tiktok before I hit 1000 followers on x the everything app https://t.co/oiGnlqhfp5",
+        "views": 15035,
+        "likes": 431,
+        "replies": 18,
+        "retweets": 12,
+        "quotes": 1,
+        "bookmarks": 33,
+        "media_type": "photo",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "1964422757434753523",
+        "url": "https://x.com/fingees/status/1964422757434753523",
+        "created_at": "2025-09-06T20:17:37+00:00",
+        "text": "real question (not a bit) how am i supposed to talk into my mic https://t.co/2FxquDcwx0",
+        "views": 12320,
+        "likes": 477,
+        "replies": 14,
+        "retweets": 5,
+        "quotes": 1,
+        "bookmarks": 28,
+        "media_type": "photo",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2011930366337003644",
+        "url": "https://x.com/fingees/status/2011930366337003644",
+        "created_at": "2026-01-15T22:35:53+00:00",
+        "text": "got my hytale skin all set up https://t.co/5Xi5OfnLaF",
+        "views": 11211,
+        "likes": 166,
+        "replies": 1,
+        "retweets": 4,
+        "quotes": 0,
+        "bookmarks": 3,
+        "media_type": "video",
+        "source": "top_viral"
+      }
+    ],
+    "latest_tweets": [
+      {
+        "tweet_id": "2011254979647193169",
+        "url": "https://x.com/fingees/status/2011254979647193169",
+        "created_at": "2026-01-14T01:52:09+00:00",
+        "text": "i added pregnant jenny to hytale https://t.co/XmsA0W5R9X",
+        "views": 15914,
+        "likes": 212,
+        "replies": 15,
+        "retweets": 6,
+        "quotes": 3,
+        "bookmarks": 40,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2011930366337003644",
+        "url": "https://x.com/fingees/status/2011930366337003644",
+        "created_at": "2026-01-15T22:35:53+00:00",
+        "text": "got my hytale skin all set up https://t.co/5Xi5OfnLaF",
+        "views": 11211,
+        "likes": 166,
+        "replies": 1,
+        "retweets": 4,
+        "quotes": 0,
+        "bookmarks": 3,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2014792043189408054",
+        "url": "https://x.com/fingees/status/2014792043189408054",
+        "created_at": "2026-01-23T20:07:10+00:00",
+        "text": "i was one of the first hytale modders too and they wont even give me a creator code https://t.co/UFPoTeQpvu",
+        "views": 627681,
+        "likes": 18188,
+        "replies": 82,
+        "retweets": 462,
+        "quotes": 19,
+        "bookmarks": 1570,
+        "media_type": "photo",
+        "source": "early_window_2"
+      },
+      {
+        "tweet_id": "2099929914564653367",
+        "url": "https://x.com/fingees/status/2099929914564653367",
+        "created_at": "2026-09-15T18:34:41+00:00",
+        "text": "this is how i got big",
+        "views": 10707,
+        "likes": 255,
+        "replies": 1,
+        "retweets": 4,
+        "quotes": 0,
+        "bookmarks": 18,
+        "media_type": "text",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2133332013968924673",
+        "url": "https://x.com/fingees/status/2133332013968924673",
+        "created_at": "2026-12-16T22:42:42+00:00",
+        "text": "i see a lot of discourse about why minecraft servers are dying and why minecraft isn't as popular as roblox . it's because it's impossible to log in to a microsoft account",
+        "views": 1321148,
+        "likes": 134643,
+        "replies": 286,
+        "retweets": 7324,
+        "quotes": 267,
+        "bookmarks": 3247,
+        "media_type": "text",
+        "source": "top_viral"
+      }
+    ]
+  },
+  "nocontextcs2_": {
+    "profile": {
+      "handle": "nocontextcs2_",
+      "name": "no context CS2",
+      "created_at": "2017-09-14T09:47:26+00:00",
+      "age_days": 3382,
+      "age_months": 111.1,
+      "followers": 2752,
+      "following": 4,
+      "total_tweets": 635,
+      "media_tweets": 564,
+      "is_verified": true,
+      "bio": "Your daily no context CS2 posts.\n\n♦️Powered by Polymarket",
+      "external_urls": []
+    },
+    "stats": {
+      "collected_tweets": 20,
+      "media_breakdown": {
+        "video": 20,
+        "photo": 0,
+        "gif": 0,
+        "text": 0
+      },
+      "median_views": 31753,
+      "avg_views": 76314,
+      "max_views": 709476
+    },
+    "earliest_tweets": [
+      {
+        "tweet_id": "2094633102018511296",
+        "url": "https://x.com/nocontextcs2_/status/2094633102018511296",
+        "created_at": "2026-09-01T03:47:02+00:00",
+        "text": "Best save I’ve seen in a while https://t.co/f100OInBuV",
+        "views": 31753,
+        "likes": 1277,
+        "replies": 8,
+        "retweets": 70,
+        "quotes": 4,
+        "bookmarks": 147,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2100624927204295029",
+        "url": "https://x.com/nocontextcs2_/status/2100624927204295029",
+        "created_at": "2026-09-17T16:36:25+00:00",
+        "text": "He should get VAC ban https://t.co/nzO0trfOqe",
+        "views": 66796,
+        "likes": 1905,
+        "replies": 13,
+        "retweets": 78,
+        "quotes": 5,
+        "bookmarks": 173,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2104293837124374593",
+        "url": "https://x.com/nocontextcs2_/status/2104293837124374593",
+        "created_at": "2026-09-27T19:35:21+00:00",
+        "text": "🗣️nice 🗣️nice https://t.co/SQ5FPIoGEo",
+        "views": 84348,
+        "likes": 3978,
+        "replies": 14,
+        "retweets": 180,
+        "quotes": 5,
+        "bookmarks": 289,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2108276447735374012",
+        "url": "https://x.com/nocontextcs2_/status/2108276447735374012",
+        "created_at": "2026-10-08T19:20:49+00:00",
+        "text": "CS3 https://t.co/wexG9MxsxZ",
+        "views": 70319,
+        "likes": 2821,
+        "replies": 9,
+        "retweets": 137,
+        "quotes": 0,
+        "bookmarks": 255,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2110427523687584028",
+        "url": "https://x.com/nocontextcs2_/status/2110427523687584028",
+        "created_at": "2026-10-14T17:48:26+00:00",
+        "text": "https://t.co/XNrHnz4UH4",
+        "views": 709476,
+        "likes": 10115,
+        "replies": 26,
+        "retweets": 441,
+        "quotes": 22,
+        "bookmarks": 621,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2112121660249686313",
+        "url": "https://x.com/nocontextcs2_/status/2112121660249686313",
+        "created_at": "2026-10-19T10:00:19+00:00",
+        "text": "https://t.co/GKsqFn0HT8",
+        "views": 13125,
+        "likes": 578,
+        "replies": 2,
+        "retweets": 37,
+        "quotes": 0,
+        "bookmarks": 64,
+        "media_type": "video",
+        "source": "top_viral"
+      }
+    ],
+    "top_viral_tweets": [
+      {
+        "tweet_id": "2110427523687584028",
+        "url": "https://x.com/nocontextcs2_/status/2110427523687584028",
+        "created_at": "2026-10-14T17:48:26+00:00",
+        "text": "https://t.co/XNrHnz4UH4",
+        "views": 709476,
+        "likes": 10115,
+        "replies": 26,
+        "retweets": 441,
+        "quotes": 22,
+        "bookmarks": 621,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2129209866271216043",
+        "url": "https://x.com/nocontextcs2_/status/2129209866271216043",
+        "created_at": "2026-12-05T13:42:45+00:00",
+        "text": "If CS3 ever came out, this is what it would look like: https://t.co/FcD9JA3WyS",
+        "views": 266611,
+        "likes": 2073,
+        "replies": 92,
+        "retweets": 95,
+        "quotes": 10,
+        "bookmarks": 353,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2114392457953845404",
+        "url": "https://x.com/nocontextcs2_/status/2114392457953845404",
+        "created_at": "2026-10-25T16:23:40+00:00",
+        "text": "So this why my teammate has no sound https://t.co/JQ8rqRVk3T",
+        "views": 102443,
+        "likes": 3585,
+        "replies": 19,
+        "retweets": 260,
+        "quotes": 9,
+        "bookmarks": 600,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2104293837124374593",
+        "url": "https://x.com/nocontextcs2_/status/2104293837124374593",
+        "created_at": "2026-09-27T19:35:21+00:00",
+        "text": "🗣️nice 🗣️nice https://t.co/SQ5FPIoGEo",
+        "views": 84348,
+        "likes": 3978,
+        "replies": 14,
+        "retweets": 180,
+        "quotes": 5,
+        "bookmarks": 289,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2108276447735374012",
+        "url": "https://x.com/nocontextcs2_/status/2108276447735374012",
+        "created_at": "2026-10-08T19:20:49+00:00",
+        "text": "CS3 https://t.co/wexG9MxsxZ",
+        "views": 70319,
+        "likes": 2821,
+        "replies": 9,
+        "retweets": 137,
+        "quotes": 0,
+        "bookmarks": 255,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2100624927204295029",
+        "url": "https://x.com/nocontextcs2_/status/2100624927204295029",
+        "created_at": "2026-09-17T16:36:25+00:00",
+        "text": "He should get VAC ban https://t.co/nzO0trfOqe",
+        "views": 66796,
+        "likes": 1905,
+        "replies": 13,
+        "retweets": 78,
+        "quotes": 5,
+        "bookmarks": 173,
+        "media_type": "video",
+        "source": "top_viral"
+      }
+    ],
+    "latest_tweets": [
+      {
+        "tweet_id": "2131959391322505701",
+        "url": "https://x.com/nocontextcs2_/status/2131959391322505701",
+        "created_at": "2026-12-13T03:48:23+00:00",
+        "text": "That one guy waiting for the perfect lurk timing in tunnels: https://t.co/LjoaDTZ7bg",
+        "views": 3129,
+        "likes": 145,
+        "replies": 0,
+        "retweets": 12,
+        "quotes": 1,
+        "bookmarks": 16,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2132708951758139539",
+        "url": "https://x.com/nocontextcs2_/status/2132708951758139539",
+        "created_at": "2026-12-15T05:26:52+00:00",
+        "text": "The way Russian players scream when they die is killing me 😭 https://t.co/9EMzH3jJgy",
+        "views": 34159,
+        "likes": 1118,
+        "replies": 28,
+        "retweets": 103,
+        "quotes": 5,
+        "bookmarks": 294,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2132739537814356398",
+        "url": "https://x.com/nocontextcs2_/status/2132739537814356398",
+        "created_at": "2026-12-15T07:28:24+00:00",
+        "text": "One more game before Christmas 🎄 https://t.co/UQh131broa",
+        "views": 9739,
+        "likes": 389,
+        "replies": 1,
+        "retweets": 64,
+        "quotes": 1,
+        "bookmarks": 43,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2133034590851699052",
+        "url": "https://x.com/nocontextcs2_/status/2133034590851699052",
+        "created_at": "2026-12-16T03:00:50+00:00",
+        "text": "https://t.co/GRRw2LMzas",
+        "views": 9479,
+        "likes": 213,
+        "replies": 2,
+        "retweets": 11,
+        "quotes": 1,
+        "bookmarks": 24,
+        "media_type": "video",
+        "source": "top_viral"
+      },
+      {
+        "tweet_id": "2133098706186424540",
+        "url": "https://x.com/nocontextcs2_/status/2133098706186424540",
+        "created_at": "2026-12-16T07:15:37+00:00",
+        "text": "https://t.co/n0zzvXjuij",
+        "views": 1820,
+        "likes": 12,
+        "replies": 1,
+        "retweets": 0,
+        "quotes": 1,
+        "bookmarks": 1,
+        "media_type": "video",
+        "source": "top_viral"
+      }
+    ]
+  },
+  "ps2wii_": {
+    "profile": {
+      "handle": "ps2wii_",
+      "name": "Gaming Of '90s & '00s",
+      "created_at": "2024-10-23T07:36:56+00:00",
+      "age_days": 786,
+      "age_months": 25.8,
+      "followers": 3204,
+      "following": 21,
+      "total_tweets": 1067,
+      "media_tweets": 249,
+      "is_verified": false,
+      "bio": "We generally discuss video games... Focusing on 1990s and early 2000s.\n#RetroGames",
+      "external_urls": []
+    },
+    "stats": {
+      "collected_tweets": 0,
+      "media_breakdown": {
+        "video": 0,
+        "photo": 0,
+        "gif": 0,
+        "text": 0
+      },
+      "median_views": 0,
+      "avg_views": 0,
+      "max_views": 0
+    },
+    "earliest_tweets": [],
+    "top_viral_tweets": [],
+    "latest_tweets": []
+  },
+  "GhostpunchGame": {
+    "profile": {
+      "handle": "GhostpunchGame",
+      "name": "Rat in a Bag | Making GHOSTPUNCH",
+      "created_at": "2026-10-20T02:26:35+00:00",
+      "age_days": 59,
+      "age_months": 1.9,
+      "followers": 2731,
+      "following": 45,
+      "total_tweets": 86,
+      "media_tweets": 40,
+      "is_verified": false,
+      "bio": "Indie team currently making GHOSTPUNCH 👻👊 \n\nDISCORD: https://t.co/8fu0f7POLr \nCONTACT: ratinabagsupport@gmail.com",
+      "external_urls": [
+        "http://playghostpunch.com"
+      ]
+    },
+    "stats": {
+      "collected_tweets": 0,
+      "media_breakdown": {
+        "video": 0,
+        "photo": 0,
+        "gif": 0,
+        "text": 0
+      },
+      "median_views": 0,
+      "avg_views": 0,
+      "max_views": 0
+    },
+    "earliest_tweets": [],
+    "top_viral_tweets": [],
+    "latest_tweets": []
+  },
+  "davngta": {
+    "profile": {
+      "handle": "davngta",
+      "name": "Davin",
+      "created_at": "2026-10-03T05:05:56+00:00",
+      "age_days": 76,
+      "age_months": 2.5,
+      "followers": 1679,
+      "following": 678,
+      "total_tweets": 3056,
+      "media_tweets": 311,
+      "is_verified": true,
+      "bio": "GTA VI news, updates & discussions 🔥 \nVice City enthusiast 🌴\nPosting daily | Follow for the latest \n@RockstarGames❤️",
+      "external_urls": []
+    },
+    "stats": {
+      "collected_tweets": 0,
+      "media_breakdown": {
+        "video": 0,
+        "photo": 0,
+        "gif": 0,
+        "text": 0
+      },
+      "median_views": 0,
+      "avg_views": 0,
+      "max_views": 0
+    },
+    "earliest_tweets": [],
+    "top_viral_tweets": [],
+    "latest_tweets": []
+  },
+  "GameSpherenewz": {
+    "profile": {
+      "handle": "GameSpherenewz",
+      "name": "GameSphere",
+      "created_at": "2025-01-30T19:25:48+00:00",
+      "age_days": 687,
+      "age_months": 22.6,
+      "followers": 1759,
+      "following": 98,
+      "total_tweets": 3962,
+      "media_tweets": 1524,
+      "is_verified": false,
+      "bio": "🎮 Discovering & Bringing You the Next Big Games!\n🔥 Gaming News | Upcoming Games | Betas | Launches\n📩 For Sponser: gamespherenewz@gmail.com",
+      "external_urls": [
+        "https://youtube.com/@gamespherenewz?si=746oHNlQR1B5T54o"
+      ]
+    },
+    "stats": {
+      "collected_tweets": 0,
+      "media_breakdown": {
+        "video": 0,
+        "photo": 0,
+        "gif": 0,
+        "text": 0
+      },
+      "median_views": 0,
+      "avg_views": 0,
+      "max_views": 0
+    },
+    "earliest_tweets": [],
+    "top_viral_tweets": [],
+    "latest_tweets": []
+  },
+  "humam_Gem": {
+    "profile": {
+      "handle": "humam_Gem",
+      "name": "KING 👑 HUMAM",
+      "created_at": "2018-11-13T09:49:52+00:00",
+      "age_days": 2957,
+      "age_months": 97.1,
+      "followers": 2401,
+      "following": 430,
+      "total_tweets": 3615,
+      "media_tweets": 468,
+      "is_verified": true,
+      "bio": "Gaming, Tech, AI & Internet Culture 🌐\nGTA 6 updates & news before it goes viral.\nWatching the internet lose it 👀",
+      "external_urls": []
+    },
+    "stats": {
+      "collected_tweets": 0,
+      "media_breakdown": {
+        "video": 0,
+        "photo": 0,
+        "gif": 0,
+        "text": 0
+      },
+      "median_views": 0,
+      "avg_views": 0,
+      "max_views": 0
+    },
+    "earliest_tweets": [],
+    "top_viral_tweets": [],
+    "latest_tweets": []
+  },
+  "ExoGhost": {
+    "profile": {
+      "handle": "ExoGhost",
+      "name": "ExoGhost",
+      "created_at": "2021-11-12T01:41:39+00:00",
+      "age_days": 1862,
+      "age_months": 61.2,
+      "followers": 17404,
+      "following": 649,
+      "total_tweets": 11149,
+      "media_tweets": 2104,
+      "is_verified": true,
+      "bio": "Professional misinformation spreader and rage baiter",
+      "external_urls": [
+        "https://linktr.ee/ExoGhost"
+      ]
+    },
+    "stats": {
+      "collected_tweets": 0,
+      "media_breakdown": {
+        "video": 0,
+        "photo": 0,
+        "gif": 0,
+        "text": 0
+      },
+      "median_views": 0,
+      "avg_views": 0,
+      "max_views": 0
+    },
+    "earliest_tweets": [],
+    "top_viral_tweets": [],
+    "latest_tweets": []
+  },
+  "Motion_Viz": {
+    "profile": {
+      "handle": "Motion_Viz",
+      "name": "MotionViz",
+      "created_at": "2025-07-28T21:18:29+00:00",
+      "age_days": 508,
+      "age_months": 16.7,
+      "followers": 16142,
+      "following": 243,
+      "total_tweets": 12044,
+      "media_tweets": 3714,
+      "is_verified": true,
+      "bio": "Real builds, zero slop, full breakdowns every day.\n\ncontact@motionviz.in",
+      "external_urls": [
+        "https://www.motionwiki.com/"
+      ]
+    },
+    "stats": {
+      "collected_tweets": 0,
+      "media_breakdown": {
+        "video": 0,
+        "photo": 0,
+        "gif": 0,
+        "text": 0
+      },
+      "median_views": 0,
+      "avg_views": 0,
+      "max_views": 0
+    },
+    "earliest_tweets": [],
+    "top_viral_tweets": [],
+    "latest_tweets": []
+  },
+  "ParagonTweaks": {
+    "profile": {
+      "handle": "ParagonTweaks",
+      "name": "Paragon│Boost Gaming PC Performance",
+      "created_at": "2021-03-26T02:02:58+00:00",
+      "age_days": 2093,
+      "age_months": 68.8,
+      "followers": 49781,
+      "following": 1001,
+      "total_tweets": 30715,
+      "media_tweets": 4169,
+      "is_verified": true,
+      "bio": "✧Certified IT Professionals\n✧Game Performance Specialist \n✧Worked W/ @Bugha @swaywtw @FaZeClan @100Thieves\n✧Booking By Website\nhttps://t.co/SZT63HDaAZ",
+      "external_urls": [
+        "https://paragontweaks.net/?utm_campaign=twitter&utm_source=x&utm_medium=social"
+      ]
+    },
+    "stats": {
+      "collected_tweets": 0,
+      "media_breakdown": {
+        "video": 0,
+        "photo": 0,
+        "gif": 0,
+        "text": 0
+      },
+      "median_views": 0,
+      "avg_views": 0,
+      "max_views": 0
+    },
+    "earliest_tweets": [],
+    "top_viral_tweets": [],
+    "latest_tweets": []
+  },
+  "Talegamesnews": {
+    "profile": {
+      "handle": "Talegamesnews",
+      "name": "TALEGAMES",
+      "created_at": "2015-10-31T18:20:22+00:00",
+      "age_days": 4066,
+      "age_months": 133.6,
+      "followers": 12617,
+      "following": 152,
+      "total_tweets": 5642,
+      "media_tweets": 519,
+      "is_verified": true,
+      "bio": "Kickstarter-backed since 2018. In Early Access with 80% content & 15+ hrs of gameplay—Faeland 1.0 date TBA! https://t.co/jNlm0u3JCZ",
+      "external_urls": [
+        "https://www.talegames.com"
+      ]
+    },
+    "stats": {
+      "collected_tweets": 0,
+      "media_breakdown": {
+        "video": 0,
+        "photo": 0,
+        "gif": 0,
+        "text": 0
+      },
+      "median_views": 0,
+      "avg_views": 0,
+      "max_views": 0
+    },
+    "earliest_tweets": [],
+    "top_viral_tweets": [],
+    "latest_tweets": []
+  }
+}
