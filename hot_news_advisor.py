@@ -201,27 +201,31 @@ async def fetch_recent_news_posts(
     async with async_playwright() as p:
         browser = await p.chromium.launch(
             headless=cfg.headless,
-            args=["--disable-blink-features=AutomationControlled"],
+            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
         )
         context = await browser.new_context(
             viewport={"width": 1366, "height": 900},
-            user_agent=(
-                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/131.0.0.0 Safari/537.36"
-            ),
             locale="en-US",
         )
-        if cookies:
-            await context.add_cookies(cookies)
+        await context.add_init_script(
+            'Object.defineProperty(navigator, "webdriver", {get: () => undefined})'
+        )
+        clean_cookies = [
+            c for c in cookies if c.get("name") not in ("cf_clearance", "__cf_bm")
+        ]
+        if clean_cookies:
+            await context.add_cookies(clean_cookies)
         page = await context.new_page()
 
         active_handle = {"name": ""}
 
         async def on_resp(resp: Response) -> None:
-            if "/i/api/graphql/" not in resp.url or resp.status != 200:
+            if "/graphql/" not in resp.url or resp.status != 200:
                 return
-            if not any(ep in resp.url for ep in ("UserOriginalsTimeline", "UserTweets")):
+            if not any(
+                ep in resp.url
+                for ep in ("UserOriginalsTimeline", "UserTweets", "SearchTimeline")
+            ):
                 return
             try:
                 data = await resp.json()
@@ -245,9 +249,9 @@ async def fetch_recent_news_posts(
                         wait_until="domcontentloaded",
                         timeout=25000,
                     )
-                    await asyncio.sleep(3.0)
+                    await asyncio.sleep(4.0)
                     await page.evaluate("window.scrollBy(0, window.innerHeight * 1.5)")
-                    await asyncio.sleep(1.3)
+                    await asyncio.sleep(1.8)
                 except Exception as exc:
                     logger.warning("Failed scanning @%s: %s", handle, exc)
 

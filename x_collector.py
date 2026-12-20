@@ -200,7 +200,7 @@ class XCollector:
     def _attach_interceptor(self, page: Page, bucket: dict[str, TweetItem]) -> None:
         async def handle_response(resp: Response) -> None:
             url = resp.url
-            if "/i/api/graphql/" not in url:
+            if "/graphql/" not in url:
                 return
             if not any(ep in url for ep in GRAPHQL_ENDPOINTS):
                 return
@@ -222,19 +222,20 @@ class XCollector:
         cookies, source = get_best_cookies(self.cfg.cookies_path)
         browser = await p.chromium.launch(
             headless=self.cfg.headless,
-            args=["--disable-blink-features=AutomationControlled"],
+            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
         )
         context = await browser.new_context(
             viewport={"width": 1366, "height": 900},
-            user_agent=(
-                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/131.0.0.0 Safari/537.36"
-            ),
             locale="en-US",
         )
-        if cookies:
-            await context.add_cookies(cookies)
+        await context.add_init_script(
+            'Object.defineProperty(navigator, "webdriver", {get: () => undefined})'
+        )
+        clean_cookies = [
+            c for c in cookies if c.get("name") not in ("cf_clearance", "__cf_bm")
+        ]
+        if clean_cookies:
+            await context.add_cookies(clean_cookies)
         return browser, context, source
 
     async def scan_all(self, max_queries: int | None = None, include_accounts: bool = True) -> tuple[list[TweetItem], str]:
