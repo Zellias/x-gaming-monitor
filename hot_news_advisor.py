@@ -99,14 +99,20 @@ def is_genuinely_hot(t: TweetItem) -> bool:
     )
 
 
-# 20 curated viral gaming news, primary-source scoops, data & tech channels
+# 35 curated viral gaming news, primary-source scoops, esports, indie, console & hardware channels
 DEFAULT_NEWS_ACCOUNTS = [
+    # Mega viral gaming news & culture
     "Dexerto",
     "IGN",
     "SynthPotato",
     "Pirat_Nation",
     "CultureCrave",
     "geoffkeighley",
+    "Wario64",
+    "DiscussingFilm",
+    "GameSpot",
+    "pcgamer",
+    # Primary-source journalists, leaks & insiders
     "jasonschreier",
     "_Tom_Henderson_",
     "billbil_kun",
@@ -114,13 +120,26 @@ DEFAULT_NEWS_ACCOUNTS = [
     "VGC_News",
     "shinobi602",
     "stephentotilo",
+    "NateTheHate2",
+    "Kurakasis",
+    "Okami13_",
+    # Data, store backend & hardware / PC performance
     "SteamDB",
     "MatPiscatella",
     "PlaystationSize",
     "digitalfoundry",
     "Motion_Viz",
     "ParagonTweaks",
+    "HardwareUnboxed",
+    "ZhugeEX",
+    # Franchise, console & indie / viral commentary
     "gematsu",
+    "Eurogamer",
+    "TezFunz2",
+    "GTASixInfo",
+    "HYPEX",
+    "ValorLeaks",
+    "ExoGhost",
 ]
 
 ACTION_LABELS = {
@@ -911,19 +930,24 @@ async def async_main() -> None:
     if args.quick:
         accounts = accounts[:5]
 
-    workday_only = os.getenv("WORKDAY_ONLY", "true").lower() != "false"
+    workday_only = os.getenv("WORKDAY_ONLY", "false").lower() == "true"
     work_start = int(os.getenv("WORK_START_HOUR", "9"))
     work_end = int(os.getenv("WORK_END_HOUR", "17"))
-    workday_interval_min = int(os.getenv("WORKDAY_INTERVAL_MINUTES", "60"))
+    workday_interval_min = int(os.getenv("WORKDAY_INTERVAL_MINUTES", "90"))
 
     db = HotNewsDB(BASE_DIR / "hot_news.db")
     consecutive_empty = 0
 
     try:
         if args.daemon:
+            mode_label = (
+                f"workday={work_start:02d}:00-{work_end:02d}:30 IRST"
+                if workday_only
+                else "24/7 (no time limit)"
+            )
             console.print(
-                f"[bold green]Starting Viral Gaming X Radar + Tehran Workday Mode[/bold green] "
-                f"(window={args.hours:g}h | workday={work_start:02d}:00-{work_end:02d}:30 IRST | every {workday_interval_min}m)"
+                f"[bold green]Starting Viral Gaming X Radar[/bold green] "
+                f"({len(accounts)} channels | window={args.hours:g}h | {mode_label} | every {workday_interval_min}m)"
             )
             cb_task = asyncio.create_task(poll_todo_callbacks_loop(cfg))
             try:
