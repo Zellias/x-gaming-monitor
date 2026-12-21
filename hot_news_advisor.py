@@ -662,75 +662,99 @@ async def analyze_and_strategize(
     return result
 
 
+SHORT_ACTION_TAGS = {
+    "REPLY": "💬 Reply",
+    "QUOTE_POST": "🔁 Quote",
+    "ORIGINAL_COVERAGE": "📝 Cover",
+}
+
+
+def _fmt_views(v: int) -> str:
+    if v >= 1_000_000:
+        return f"{v / 1_000_000:.1f}M"
+    if v >= 1_000:
+        return f"{v / 1_000:.1f}K"
+    return str(v)
+
+
+def _fmt_age(hours: float) -> str:
+    mins = max(1, int(round(hours * 60)))
+    if mins < 60:
+        return f"{mins}m"
+    return f"{hours:.1f}h"
+
+
 def build_telegram_article_chunks(
     items: list[tuple[TweetItem, dict[str, Any]]],
     window_hours: float,
     small_spotlight: TweetItem | None = None,
     max_chars: int = 3850,
-) -> list[str]:
-    """Build a cohesive, ranked Telegram MarkdownV2 article + optional small-creator spotlight."""
-    now_str = now_tehran().strftime("%b %d · %H:%M IRST")
+) -> list[tuple[str, dict[str, Any] | None]]:
+    """Build a crisp, easy-to-scan Telegram MarkdownV2 summary with clickable URL buttons."""
+    now_str = now_tehran().strftime("%b %d · %H:%M")
     header = (
-        f"📰 *GAMING X VIRAL RADAR*  \\|  {_md2(f'Last {window_hours:g}h')}\n"
-        f"🗓️ _{_md2(now_str)}_  ·  ⚙️ *Rated via* `xai-org/x-algorithm`\n"
-        f">⚠️ *Do NOT copy\\-paste\\.* All angles below are *examples only* — rewrite in your own voice to pass Grox slop \\& DPP filters\\.\n"
+        f"🔥 *GAMING VIRAL RADAR*  \\|  {_md2(f'Last {window_hours:g}h')}\n"
+        f"_{_md2(now_str)}_  ·  ⚠️ _Examples only — rewrite in your own voice_\n"
         f"━━━━━━━━━━━━━━━━━━\n"
     )
 
     sections: list[str] = []
-    tier_icons = {"S": "🔥", "A": "⚡", "B": "📌"}
+    buttons: list[dict[str, str]] = []
+    num_icons = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣"]
 
     for idx, (tweet, strat) in enumerate(items, 1):
         score = float(strat.get("algo_score", 7.0))
-        tier = str(strat.get("tier", "A")).upper()
-        icon = tier_icons.get(tier, "⚡")
         action = strat.get("recommended_action", "QUOTE_POST")
-        badge = ACTION_LABELS.get(action, action)
-        signals = str(strat.get("repo_signals", "")).strip()
+        short_act = SHORT_ACTION_TAGS.get(action, "🔁 Quote")
         analysis = str(strat.get("algo_analysis", "")).strip()
-        research = str(strat.get("research_summary", "")).strip()
+        if len(analysis) > 130:
+            analysis = analysis[:127].rstrip() + "..."
         example = str(strat.get("angle_example", "")).strip()
-        media_tip = str(strat.get("media_tip", "None")).strip()
+        if len(example) > 220:
+            example = example[:217].rstrip() + "..."
 
-        quote_lines = [f">🧠 {_md2(analysis)}"]
-        if research:
-            quote_lines.append(f">🔎 {_md2(research)}")
-        blockquote = "\n".join(quote_lines)
+        n_icon = num_icons[idx - 1] if idx <= len(num_icons) else f"{idx}\\."
+        stats = f"{_fmt_views(tweet.views)} views · {_fmt_age(tweet.age_hours)}"
 
         sec = (
-            f"\n*{idx}\\. {icon} Tier {_md2(tier)} \\({_md2(f'{score:.1f}/10')}\\)*  ·  *{_md2(badge)}*\n"
-            f"👤 [@{_md2(tweet.author_handle)}]({_md2_url(f'https://x.com/{tweet.author_handle}')})  ·  ⏱️ {_md2(f'{tweet.age_hours*60:.0f}m')}  ·  👁️ *{_md2(f'{tweet.views:,}')}* \\({_md2(f'{tweet.views_per_hour:,.0f}/hr')}\\)\n"
-            f"❤️ {_md2(f'{tweet.likes:,}')}  ·  💬 {_md2(f'{tweet.replies:,}')}  ·  🔖 {_md2(f'{tweet.bookmarks:,}')}\n"
-            f"⚙️ `{_md2_code(signals)}`\n"
-            f"{blockquote}\n"
-            f"💡 *Example Angle* _\\(don't copy\\-paste\\)_:\n"
-            f"```\n{_md2_code(example)}\n```\n"
-            f"🎨 *Media:* _{_md2(media_tip)}_  \\|  🔗 [Source Post]({_md2_url(tweet.url)})\n"
+            f"\n{n_icon} *{_md2(short_act)}*  ·  *@{_md2(tweet.author_handle)}*  \\({_md2(f'{score:.1f}/10')}\\)\n"
+            f"👁️ {_md2(stats)}\n"
+            f">_{_md2(analysis)}_\n"
+            f"💡 `{_md2_code(example)}`\n"
         )
         sections.append(sec)
 
+        btn_label = f"{idx}. {short_act} · @{tweet.author_handle}"
+        if len(btn_label) > 34:
+            btn_label = btn_label[:33] + "…"
+        buttons.append({"text": btn_label, "url": tweet.url})
+
     if small_spotlight is not None:
         s = small_spotlight
-        snippet = s.text.replace("\n", " ")[:140]
-        spotlight_sec = (
-            f"\n━━━━━━━━━━━━━━━━━━\n"
-            f"🌟 *SMALL\\-CREATOR BREAKOUT FORMAT TO STUDY*\n"
-            f"👤 [@{_md2(s.author_handle)}]({_md2_url(f'https://x.com/{s.author_handle}')}) \\(*{_md2(f'{s.followers:,}')}* followers\\)  →  👁️ *{_md2(f'{s.views:,}')}* views \\(*{_md2(f'{s.vfr:.1f}x')}*\\)\n"
-            f">_{_md2(snippet)}_\n"
-            f"🎬 Format: `{_md2_code(s.media_type)}`  ·  🔖 {_md2(f'{s.bookmarks:,}')}  \\|  🔗 [Inspect Post]({_md2_url(s.url)})\n"
+        sp_stats = f"{_fmt_views(s.followers)} → {_fmt_views(s.views)} ({s.vfr:.1f}x)"
+        sections.append(
+            f"\n🌟 *Breakout Format:* @{_md2(s.author_handle)}  ·  {_md2(sp_stats)}  \\(`{_md2_code(s.media_type)}`\\)\n"
         )
-        sections.append(spotlight_sec)
+        buttons.append({"text": f"🌟 Breakout · @{s.author_handle}", "url": s.url})
 
-    chunks: list[str] = []
+    # Arrange inline URL buttons cleanly: 2 per row (last odd button spans full width)
+    keyboard_rows: list[list[dict[str, str]]] = [
+        buttons[i : i + 2] for i in range(0, len(buttons), 2)
+    ]
+    reply_markup: dict[str, Any] | None = (
+        {"inline_keyboard": keyboard_rows} if keyboard_rows else None
+    )
+
+    chunks: list[tuple[str, dict[str, Any] | None]] = []
     current = header
     for sec in sections:
         if len(current) + len(sec) > max_chars and current != header:
-            chunks.append(current.strip())
-            current = f"📰 *GAMING X VIRAL RADAR \\(cont\\.\\)*\n{sec}"
+            chunks.append((current.strip(), None))
+            current = f"🔥 *GAMING VIRAL RADAR \\(cont\\.\\)*\n{sec}"
         else:
             current += sec
     if current.strip():
-        chunks.append(current.strip())
+        chunks.append((current.strip(), reply_markup))
     return chunks
 
 
@@ -855,9 +879,14 @@ async def run_cycle(
         analyzed_pairs, window_hours, small_spotlight=best_small
     )
     all_sent = True
-    for chunk in chunks:
+    for chunk_text, reply_markup in chunks:
         ok = await send_telegram_message(
-            cfg, chunk, dry_run=dry_run, parse_mode="MarkdownV2"
+            cfg,
+            chunk_text,
+            dry_run=dry_run,
+            parse_mode="MarkdownV2",
+            reply_markup=reply_markup,
+            disable_web_page_preview=True,
         )
         if not ok:
             all_sent = False

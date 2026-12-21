@@ -69,6 +69,8 @@ async def send_telegram_message(
     text: str,
     dry_run: bool = False,
     parse_mode: str = "HTML",
+    reply_markup: dict | None = None,
+    disable_web_page_preview: bool = False,
 ) -> bool:
     if dry_run or not cfg.telegram_bot_token or not cfg.telegram_chat_id:
         if not dry_run:
@@ -77,16 +79,20 @@ async def send_telegram_message(
             )
         print("\n" + "=" * 60)
         print(text)
+        if reply_markup:
+            print("BUTTONS:", reply_markup)
         print("=" * 60 + "\n")
         return True
 
     url = f"https://api.telegram.org/bot{cfg.telegram_bot_token}/sendMessage"
-    payload = {
+    payload: dict = {
         "chat_id": cfg.telegram_chat_id,
         "text": text,
         "parse_mode": parse_mode,
-        "disable_web_page_preview": False,
+        "disable_web_page_preview": disable_web_page_preview,
     }
+    if reply_markup:
+        payload["reply_markup"] = reply_markup
     try:
         async with httpx.AsyncClient(timeout=20.0) as client:
             resp = await client.post(url, json=payload)
